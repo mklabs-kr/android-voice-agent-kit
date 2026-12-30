@@ -1,0 +1,52 @@
+Android Voice Agent Kit
+Copyright 2026 MKLABS
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This repository includes or builds on the following third-party work.
+
+Silero VAD model
+  File: android/src/main/assets/vad/silero_vad_16k_op15.onnx
+  From: github.com/snakers4/silero-vad, commit 446da2ad95fc90d67a3b12e12ea3f5410b9b3ec4
+  SHA-256: 59892301a48e373121ff29ef512598b4e5ff7ebba1a461e05d490fb3c21b354b
+  Licence: MIT, Copyright (c) 2020-present Silero Team
+  Text: android/src/main/assets/licenses/silero-vad-LICENSE.txt
+
+Smart Turn v3.2 model
+  File: android/src/main/assets/turn/smart-turn-v3.2-cpu.onnx
+  From: huggingface.co/pipecat-ai/smart-turn-v3, commit f766f81d3cfdf7737ac64aad813d91bbfd56bf93
+  SHA-256: 2bb026316b14a660486a75b1733cd3fbab8c2fd0314dc9af7be49f8cca967e4f
+  Licence: BSD 2-Clause, Copyright (c) 2024-2025, Daily
+  Text: android/src/main/assets/licenses/smart-turn-LICENSE.txt
+
+Pipecat (the code TurnMel.kt follows)
+  core/src/main/kotlin/woorung/call/TurnMel.kt computes the Smart Turn model's input features. Its arithmetic follows
+  Pipecat's numpy implementation, src/pipecat/audio/turn/smart_turn/_whisper_features.py (github.com/pipecat-ai/pipecat),
+  written again in Kotlin for this project.
+  Licence: BSD 2-Clause, Copyright (c) 2024-2026, Daily
+  Text: licenses/pipecat-LICENSE.txt
+  That file states that portions of it are derived from Hugging Face Transformers
+  (src/transformers/models/whisper/feature_extraction_whisper.py and src/transformers/audio_utils.py):
+    Copyright 2022 The HuggingFace Inc. team.
+    Copyright 2023 The HuggingFace Inc. team and the librosa & torchaudio authors.
+    Licensed under the Apache License, Version 2.0 (the text is LICENSE in this repository). Modified by Daily;
+    written again in Kotlin here.
+
+ONNX Runtime (a build dependency, not included)
+  com.microsoft.onnxruntime:onnxruntime-android 1.22.0
+  Licence: MIT, Copyright (c) Microsoft Corporation
+
+Supertonic 3 (the code Supertonic.kt follows; the model is not included)
+  android/src/main/kotlin/woorung/call/Supertonic.kt is Kotlin written for this project that follows the steps of
+  Supertone's sample code (github.com/supertone-oss-archive/supertonic, formerly github.com/supertone-inc/supertonic).
+  Licence of that code: MIT, Copyright (c) 2025 Supertone Inc.
+  Text: licenses/supertonic-LICENSE.txt
+  The model files are downloaded by the user from Supertone's repository at a pinned commit and are licensed by
+  Supertone under OpenRAIL-M. Read that licence before shipping an app that uses the model.
+
+Gradle Wrapper
+  gradlew, gradlew.bat, gradle/wrapper/gradle-wrapper.jar
+  Licence: Apache License 2.0
+
+An app that ships this code carries these notices too: the two model licences are in android/src/main/assets/licenses/,
+the two code licences in licenses/.

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- what the call parts need; they merge into the app that uses this library -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
+
+    <queries>
+        <!-- the phone's own speech recognizers and voices -->
+        <intent>
+            <action android:name="android.speech.RecognitionService" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.TTS_SERVICE" />
+        </intent>
+        <!-- the two usual voice engines by name: Samsung's was not seen through the intent alone -->
+        <package android:name="com.samsung.SMT" />
+        <package android:name="com.google.android.tts" />
+    </queries>
+
+</manifest>

@@ -1,0 +1,86 @@
+# Where a turn of a voice conversation may end, read from the Korean words heard so far.
+# One case a line: the kind, a tab, the words. soon = ends like a sentence (0.7 s of quiet ends the turn),
+# wait = still going on (2.6 s), else = neither (1.3 s).
+# TurnEnd.kt is tested against every line (TurnEndTest). A page or a server that judges the same thing can read
+# this file too, so two copies of the rule cannot drift apart.
+soon	오늘 날씨 어때요
+soon	벌써 도착했니
+soon	다시 읽어 줄래
+soon	그래
+soon	내가 할게
+soon	그렇게 할까
+soon	뭐가 있었나
+soon	지금 잘 보이네
+soon	맞지
+soon	이거는 어때
+soon	준비가 됐어
+soon	지금 몇 시입니까
+soon	아니
+soon	네
+soon	응 고마워요
+soon	동생에게 전해 줘
+soon	그런 거 같아
+soon	이게 되나
+soon	그건 잘 모르지
+soon	어떻게 하나
+soon	걸어 주세요
+soon	어 넘겨 줘
+soon	뭐야
+soon	안 열리네
+wait	가고 싶은 곳이 지금 아
+wait	가고 싶은 곳이 지금
+wait	가고 싶은 게
+wait	오늘도 너무 걱정이나
+wait	오늘도 너무 걱정이나 이거
+wait	이게 어떤
+wait	이게
+wait	내일까지
+wait	그거에 대해
+wait	창문은 닫힌 상태고
+wait	영화로 보이는데
+wait	커피나
+wait	아침에 하니까
+wait	어제보다
+wait	글씨를 더 크게
+wait	그거 다
+wait	날씨가 너무
+wait	나는 아직
+wait	엄마에게
+wait	밥이나
+wait	회의라고
+wait	얼마나
+wait	그러니까 제가 궁금한 것은
+wait	우렁아
+wait	음
+wait	회의할 때
+wait	문이 안 열리는
+wait	그 사람 누구나
+# Trailing off on purpose: a turn left open with a word that leads on.
+wait	그건 그냥
+wait	나는 그냥
+wait	그냥 좀
+else	내일 서울 날씨
+else	오늘 온 메시지
+else	가방이 더 작
+else	뭐가 정답인지
+else	어떻게 할지
+else	원래
+else	지금
+else	아까
+else	아직
+soon	다
+else	그 노래
+else	영어
+else	엄마한테 문자
+else	우리 동네
+else	오늘 일정
+# With the marks a recognizer that was asked for punctuation writes: the kind is that of the words.
+soon	오늘 날씨 어때요?
+soon	그래.
+soon	내가 할게.
+soon	네, 그렇게 할까?
+wait	회의 준비해야 하는데.
+wait	그런데,
+wait	자료를 보고,
+else	엄마한테 문자.
+else	오늘 일정?
